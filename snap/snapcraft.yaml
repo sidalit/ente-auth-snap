@@ -11,7 +11,7 @@ description: |
 license: AGPL-3.0-only
 grade: stable
 confinement: strict
-website: https://ente.io/auth/
+website: https://ente.com/auth/
 source-code:
   - https://github.com/ente/ente
   - https://github.com/sidalit/ente-auth-snap
