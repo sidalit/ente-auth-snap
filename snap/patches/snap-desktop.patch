@@ -26,31 +26,9 @@ diff --git a/mobile/packages/lock_screen/lib/local_authentication_service.dart b
 diff --git a/mobile/packages/lock_screen/lib/ui/lock_screen_options.dart b/mobile/packages/lock_screen/lib/ui/lock_screen_options.dart
 --- a/mobile/packages/lock_screen/lib/ui/lock_screen_options.dart
 +++ b/mobile/packages/lock_screen/lib/ui/lock_screen_options.dart
-@@ -233,16 +233,17 @@
-                                       MenuGroupComponent(
+@@ -234,4 +234,5 @@
                                          showDividers: true,
                                          items: [
--                                          MenuComponent(
--                                            title: context.strings.deviceLock,
--                                            trailing: isSystemLockEnabled
--                                                ? Icon(
--                                                    Icons.check,
--                                                    color: colors.textBase,
--                                                  )
--                                                : null,
--                                            onTap: () => _deviceLock(),
--                                          ),
 +                                          if (!Platform.environment.containsKey("SNAP"))
-+                                            MenuComponent(
-+                                              title: context.strings.deviceLock,
-+                                              trailing: isSystemLockEnabled
-+                                                  ? Icon(
-+                                                      Icons.check,
-+                                                      color: colors.textBase,
-+                                                    )
-+                                                  : null,
-+                                              onTap: () => _deviceLock(),
-+                                            ),
                                            MenuComponent(
-                                             title: context.strings.pinLock,
-                                             trailing: isPinEnabled
+                                             title: context.strings.deviceLock,
