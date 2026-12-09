@@ -36,6 +36,7 @@ apps:
     extensions: [gnome]
     plugs:
       - network
+      - network-status
       - home
       - removable-media
     slots:
