@@ -14,7 +14,7 @@
 
 [Getting Started](#getting-started) · [Configure](#configure) · [Limitations](#limitations) · [Build](#build) · [Support](#support) · [License](#license)
 
-Unofficial snap packaging for [Ente Auth](https://ente.io/auth/), an open-source authenticator with end-to-end encrypted backups and sync.
+Unofficial snap packaging for [Ente Auth](https://ente.com/auth/), an open-source authenticator with end-to-end encrypted backups and sync.
 
 </div>
 
