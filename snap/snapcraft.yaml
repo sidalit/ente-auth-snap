@@ -45,16 +45,25 @@ apps:
 parts:
   flutter:
     plugin: nil
-    source: https://github.com/flutter/flutter.git
-    # Match Ente's .github/actions/setup-flutter/action.yml.
-    source-tag: '3.47.2'
-    source-depth: 1
     build-packages:
       - ca-certificates
       - curl
       - git
       - unzip
       - xz-utils
+    override-pull: |
+      case "$SNAPCRAFT_PROJECT_VERSION" in
+        git-*) ente_ref=${SNAPCRAFT_PROJECT_VERSION#git-} ;;
+        *) ente_ref=auth-v$SNAPCRAFT_PROJECT_VERSION ;;
+      esac
+      setup_flutter=$(curl --fail --silent --show-error --location --retry 3 \
+        "https://raw.githubusercontent.com/ente/ente/$ente_ref/.github/actions/setup-flutter/action.yml")
+      flutter_version=$(awk '$1 == "FLUTTER_VERSION:" { print $2 }' <<< "$setup_flutter")
+      if [[ ! $flutter_version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+        echo "No valid Flutter SDK version found for Ente $ente_ref" >&2
+        exit 1
+      fi
+      git clone --depth 1 --branch "$flutter_version" https://github.com/flutter/flutter.git .
     override-build: |
       mkdir -p "$CRAFT_PART_INSTALL/usr/libexec/flutter"
       cp -a "$CRAFT_PART_SRC/." "$CRAFT_PART_INSTALL/usr/libexec/flutter/"
